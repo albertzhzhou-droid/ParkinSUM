@@ -10355,3 +10355,11 @@ every unrelated dirty path and prior timeline entry. Do not reset whole files.
 ### Surgical rollback
 
 - Drop the rebind commit, then revert the feature commit. No stored data or migration is involved; the curated form is never persisted.
+
+## 2026-12-06 — SEC-DEPENDENCY-01 — Hono and Undici dev dependency patches
+
+- Starting commit and public main: `38d1eb34e7673aaf4f13543f1bcd0b7d2813b533`.
+- `package-lock.json`: updates `@hono/node-server` to 2.1.11, `hono` to 4.13.23 and Undici to 6.29.1 and 8.14.0 on their existing major lines. Only four lock entries changed. No app behavior, contract schema version, or stored data change.
+- `config/store_privacy_contract.json`: updates only the root npm lock identity to match the reviewed bytes. The privacy checks and declarations are unchanged.
+- Verification: the three upstream lockfile diffs applied cleanly. Node 24 `npm ci --ignore-scripts`, targeted `npm ls`, Hono's ordinary health-route smoke, and adapter/Undici import smoke passed. Full repository CI, including Android privacy artifact validation and CQF JVM dependency resolution, is pending. This iteration does not patch tar or claim deployed remediation.
+- Surgical rollback: revert this commit's four lock entries, associated contract digest, and this timeline entry together. Do not revert unrelated dependency work.
