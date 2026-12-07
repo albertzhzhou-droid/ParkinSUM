@@ -10370,3 +10370,10 @@ every unrelated dirty path and prior timeline entry. Do not reset whole files.
 - Rebind only the root npm lock digest in the existing store privacy contract. Do not disable any gate.
 - Verification: Node 24 clean install with lifecycle scripts disabled, production dependency resolution, ordinary subprocess/import checks, and the existing production audit gate passed; the audit reported zero high or critical and five moderate entries. Full CI must be checked on this commit before merge. No tar update, alert dismissal, or deployment.
 - Surgical rollback: revert these three lock entries, their contract digest, and this timeline entry together.
+
+## 2026-12-07 — SEC-DEPENDENCY-03 — node-tar 7.x security backport
+
+- Starting HEAD and public main: `07936b3ccd5e76b26ca689d23592c1650c79b1a0`. Update only the shared development `tar` lock entry from 7.5.22 to 7.5.24 for GHSA-ph3c-p786-j4rp, within the ranges declared by `firebase-tools` and `node-gyp`. Update only the npm lock digest in the privacy contract. No schema, runtime, or check-policy change.
+- Verification: Node 24 clean npm install with lifecycle scripts disabled; both parent paths resolve to 7.5.24, both CLI version checks pass, and an ordinary synthetic archive round trip passes. Full repository CI remains required before merging.
+- Other tar advisories remain out of scope; do not infer closure from this patch or override the parent major ranges. No deployment or alert dismissal.
+- Surgical rollback: revert this tar lock entry, the corresponding lock digest, and this timeline entry together.
