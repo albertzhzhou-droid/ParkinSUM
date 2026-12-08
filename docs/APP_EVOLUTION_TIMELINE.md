@@ -10370,3 +10370,10 @@ every unrelated dirty path and prior timeline entry. Do not reset whole files.
 - Rebind only the root npm lock digest in the existing store privacy contract. Do not disable any gate.
 - Verification: Node 24 clean install with lifecycle scripts disabled, production dependency resolution, ordinary subprocess/import checks, and the existing production audit gate passed; the audit reported zero high or critical and five moderate entries. Full CI must be checked on this commit before merge. No tar update, alert dismissal, or deployment.
 - Surgical rollback: revert these three lock entries, their contract digest, and this timeline entry together.
+
+## 2026-12-08 — SEC-DEPENDENCY-04 — compatible npm alert batch
+
+- Public main and commit parent: `07936b3ccd5e76b26ca689d23592c1650c79b1a0`. Apply the independently reviewed lock changes from #195, #192, and #178: fast-xml-parser 5.12.1, re2js 2.10.0, and fast-uri 3.1.9, plus the required fast-xml-builder and is-unsafe resolutions. Rebind the existing npm lock SHA-256 in the privacy contract. No schema, manifest, deployment, or check-policy change.
+- Verification: clean Node 24 npm install without lifecycle scripts, expected parent resolutions, benign XML/regex/URI checks, storage import, and lock digest passed. Production npm audit reported zero high or critical findings and four moderate findings. re2js requires Node 20 or newer; repository CI uses Node 22 on its explicit Node setup steps. Full CI remains required before merge.
+- Keep tar, glob, and minimatch remediation separate. This does not change the default branch, deploy, dismiss alerts, or establish exploitability.
+- Surgical rollback: revert only the five lock records, corresponding privacy digest, and this timeline entry together.

@@ -9,7 +9,7 @@
   },
   "lockIdentities": {
     "pubspec.lock": "b86a0d3105a5783e727febb43d07cef81075e09a73d0ae9dda647fc1d35a9a75",
-    "package-lock.json": "90487dc13fbf8edbec95f8448cba9bab643c815dbbff43ed29f8a1079eb7ce9c",
+    "package-lock.json": "9ae0cdb644a40705c8c8f0bad9350755375cc00e6ed516725b5e12b44d23cec3",
     "ios/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved": "94f531207993c9c41339a5935baea23babc404856fbfdf351a5da85dd5f33ba3",
     "macos/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved": "319a8371fd8a1a05c0698b5c653d605ae831ca614e781feebe2c6f40822d1213"
   },
